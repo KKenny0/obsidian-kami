@@ -9,33 +9,33 @@
         {
           "id": "font-text-theme",
           "title": "正文字体栈 · Body font family",
-          "description": "正文使用的字体栈；不影响标题。默认：Charter / Georgia（英文）+ Source Han Sans SC / Noto Sans CJK SC / 系统黑体（中文）。标题保留独立的书卷气字体栈，可用高级 CSS 覆盖 --font-heading-theme。",
+          "description": "正文使用的字体栈；不影响标题。默认为现代 CJK + Latin 统一无衬线栈（Inter / SF Pro / Source Han Sans / PingFang 等）。标题保留独立的书卷气衬线/楷体栈；如偏好正文衬线，可填写如 \"Charter\", \"Source Han Serif SC\", serif。",
           "type": "variable-text",
           "default": ""
         },
         {
           "id": "line-height-normal",
           "title": "正文行距 · Body line-height",
-          "description": "kami 阅读型默认 1.55。注意 CodeMirror 6 (Live Preview) 不响应 CSS line-height 动态变化，改完需要 toggle 阅读/编辑模式 (Cmd+E 切两次) 或重启 Obsidian 才能在编辑模式看到效果；Reading View 立即生效。看效果请测正文段落，不是标题（标题用 --line-height-tight，独立变量）。",
+          "description": "kami 长文阅读默认 1.7。范围 1.35 (密排) 至 1.95 (宽松)。注意：CodeMirror 6 (Live Preview) 不响应 CSS line-height 动态变化，改完需要 toggle 阅读/编辑模式 (Cmd+E 切两次) 或重启 Obsidian 才能在编辑模式看到效果；Reading View 立即生效。看效果请测正文段落，不是标题（标题用独立 line-height 变量）。",
           "type": "variable-number-slider",
-          "min": 1.3,
-          "max": 1.9,
+          "min": 1.35,
+          "max": 1.95,
           "step": 0.05,
-          "default": 1.55
+          "default": 1.7
         },
         {
           "id": "file-line-width",
           "title": "笔记最大宽度 · Note max width",
-          "description": "kami 长文阅读默认 700px，避免中文长段落单行过长。更宽适合双栏布局。",
+          "description": "kami 长文阅读默认 680px，避免中文长段落单行过长。更宽适合双栏。",
           "type": "variable-text",
-          "default": "700px"
+          "default": "680px"
         },
         {
           "id": "bold-weight",
           "title": "加粗强调强度 · Bold emphasis strength",
-          "description": "不同平台和字体对中等/加粗字重的渲染差异很大。未使用 Style Settings 覆盖时，浅色默认 500、深色默认 600，以保持长文中的克制与可辨识度；如果当前字体下加粗仍不明显，可调到 600 或 700。",
+          "description": "不同平台和字体对加粗字重的渲染差异很大。默认 600，用于修复 Charter 等标题字体在 500 落到 400 后的权重塌陷；仍偏重可降到 500，偏弱可升到 700。",
           "type": "variable-select",
-          "default": "500",
+          "default": "600",
           "options": [
             {
               "label": "500 · Restrained",
@@ -59,22 +59,22 @@
         {
           "id": "text-accent",
           "title": "强调色 · Accent color",
-          "description": "链接、强调标识和 CTA 按钮的统一色。kami 默认 Light: 油墨蓝 #1B365D，Dark: Ink Light #2D5A8A。改成其他单色（如森林绿 #2d4a2b）可瞬间换主题气质，但破坏 kami 单色克制原则。",
+          "description": "链接、强调标识和 CTA 按钮的统一色。默认 Light 油墨蓝 #1B365D，Dark 晨雾蓝 #6B9CC7。改色瞬间换主题气质，但破坏 kami 单色克制。",
           "type": "variable-themed-color",
           "format": "hex",
           "opacity": false,
           "default-light": "#1B365D",
-          "default-dark": "#2D5A8A"
+          "default-dark": "#6B9CC7"
         },
         {
           "id": "text-on-accent",
           "title": "强调色上的文字色 · Text on accent",
-          "description": "Primary 按钮、tag 上面的文字色。默认 ivory #faf9f5。",
+          "description": "Primary 按钮、开关、复选框和通知上的文字色。默认 Light #FAF9F4，Dark #141311。",
           "type": "variable-themed-color",
           "format": "hex",
           "opacity": false,
-          "default-light": "#faf9f5",
-          "default-dark": "#f4f3ee"
+          "default-light": "#FAF9F4",
+          "default-dark": "#141311"
         }
       ]
     },
@@ -84,12 +84,12 @@
         {
           "id": "background-primary",
           "title": "主背景 · Primary background",
-          "description": "笔记主区域背景色。kami 默认 Light: parchment #f5f4ed（暖米纸），Dark: Deep Dark #141413（橄榄近黑）。如果觉得 parchment 太黄，可调成更中性的 #faf8f1 或纯一点的 ivory #faf9f5。",
+          "description": "笔记主区域背景色。默认 Light parchment #F6F4EC，Dark 暖深炭 #1B1A18。可按显示器冷暖微调。",
           "type": "variable-themed-color",
           "format": "hex",
           "opacity": false,
-          "default-light": "#f5f4ed",
-          "default-dark": "#141413"
+          "default-light": "#F6F4EC",
+          "default-dark": "#1B1A18"
         }
       ]
     },
@@ -99,7 +99,7 @@
         {
           "id": "info-kami-credits",
           "title": "About this theme",
-          "description": "Kami Reader 是 tw93/kami 设计系统在 Obsidian 上的非官方 Workspace 适配。视觉 token 溯源至上游 Kami（MIT）。深色模式的 --bold-weight: 600 是为屏幕可读性保留的有意例外。主题已于 2026-06-20 上线 Obsidian Theme Gallery。",
+          "description": "Kami Reader 是 tw93/kami 设计系统在 Obsidian 上的非官方 Workspace 适配。视觉 token 溯源至上游 Kami（MIT）。主题已于 2026-06-20 上线 Obsidian Theme Gallery。",
           "type": "info-text"
         }
       ]

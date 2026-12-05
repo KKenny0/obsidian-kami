@@ -6,8 +6,7 @@
  *
  * Published theme, with a complete Workspace shell plus Reading + Editing views.
  * Workspace styling is an unofficial Obsidian adaptation, reviewed against
- * the upstream Kami design system. Dark mode intentionally keeps --bold-weight:
- * 600 for screen readability; this is not a claim of exact print conformance.
+ * the upstream Kami design system.
  *
  * Source of design tokens: https://github.com/tw93/kami  (MIT)
  * Fonts: Charter (macOS-native, OFL), LXGW WenKai Screen (OFL, user-installed),
@@ -29,30 +28,30 @@ settings:
   -
     id: font-text-theme
     title: 正文字体栈 · Body font family
-    description: 正文使用的字体栈；不影响标题。默认 Charter / Georgia（英文）+ Source Han Sans SC / Noto Sans CJK SC / 系统黑体（中文）。标题保留独立的书卷气字体栈，可用高级 CSS 覆盖 --font-heading-theme。
+    description: 正文使用的字体栈；不影响标题。默认为现代 CJK + Latin 统一无衬线栈（Inter / SF Pro / Source Han Sans / PingFang 等）。标题保留独立的书卷气衬线/楷体栈；如偏好正文衬线，可填写如 "Charter", "Source Han Serif SC", serif。
     type: variable-text
     default: ""
   -
     id: line-height-normal
     title: 正文行距 · Body line-height
-    description: kami 阅读型默认 1.55。范围 1.3 (密排) 至 1.9 (宽松)。注意：CodeMirror 6 (Live Preview) 不响应 CSS line-height 动态变化，改完需要 toggle 阅读/编辑模式 (Cmd+E 切两次) 或重启 Obsidian 才能在编辑模式看到效果；Reading View 立即生效。看效果请测正文段落，不是标题（标题用 --line-height-tight，独立变量）。
+    description: kami 长文阅读默认 1.7。范围 1.35 (密排) 至 1.95 (宽松)。注意：CodeMirror 6 (Live Preview) 不响应 CSS line-height 动态变化，改完需要 toggle 阅读/编辑模式 (Cmd+E 切两次) 或重启 Obsidian 才能在编辑模式看到效果；Reading View 立即生效。看效果请测正文段落，不是标题（标题用独立 line-height 变量）。
     type: variable-number-slider
-    min: 1.3
-    max: 1.9
+    min: 1.35
+    max: 1.95
     step: 0.05
-    default: 1.55
+    default: 1.7
   -
     id: file-line-width
     title: 笔记最大宽度 · Note max width
-    description: kami 长文阅读默认 700px，避免中文长段落单行过长。更宽适合双栏。
+    description: kami 长文阅读默认 680px，避免中文长段落单行过长。更宽适合双栏。
     type: variable-text
-    default: "700px"
+    default: "680px"
   -
     id: bold-weight
     title: 加粗强调强度 · Bold emphasis strength
-    description: 不同平台和字体对中等/加粗字重的渲染差异很大。未使用 Style Settings 覆盖时，浅色默认 500、深色默认 600，以保持长文中的克制与可辨识度；如果当前字体下加粗仍不明显，可调到 600 或 700。
+    description: 不同平台和字体对加粗字重的渲染差异很大。默认 600，用于修复 Charter 等标题字体在 500 落到 400 后的权重塌陷；仍偏重可降到 500，偏弱可升到 700。
     type: variable-select
-    default: "500"
+    default: "600"
     options:
       -
         label: 500 · Restrained
@@ -71,21 +70,21 @@ settings:
   -
     id: text-accent
     title: 强调色 · Accent color
-    description: 链接、强调标识和 CTA 按钮的统一色。默认 Light 油墨蓝 #1B365D，Dark Ink Light #2D5A8A。改色瞬间换主题气质，但破坏 kami 单色克制。
+    description: "链接、强调标识和 CTA 按钮的统一色。默认 Light 油墨蓝 #1B365D，Dark 晨雾蓝 #6B9CC7。改色瞬间换主题气质，但破坏 kami 单色克制。"
     type: variable-themed-color
     format: hex
     opacity: false
     default-light: '#1B365D'
-    default-dark: '#2D5A8A'
+    default-dark: '#6B9CC7'
   -
     id: text-on-accent
     title: 强调色上的文字色 · Text on accent
-    description: Primary 按钮、tag 上的文字色。默认 ivory #faf9f5。
+    description: "Primary 按钮、开关、复选框和通知上的文字色。默认 Light #FAF9F4，Dark #141311。"
     type: variable-themed-color
     format: hex
     opacity: false
-    default-light: '#faf9f5'
-    default-dark: '#f4f3ee'
+    default-light: '#FAF9F4'
+    default-dark: '#141311'
   -
     id: surface-heading
     title: Surface · 背景表面
@@ -94,12 +93,12 @@ settings:
   -
     id: background-primary
     title: 主背景 · Primary background
-    description: 笔记主区域背景色。默认 Light parchment #f5f4ed（暖米纸），Dark Deep Dark #141413（橄榄近黑）。parchment 太黄可调到 #faf8f1 或 ivory #faf9f5。
+    description: "笔记主区域背景色。默认 Light parchment #F6F4EC，Dark 暖深炭 #1B1A18。可按显示器冷暖微调。"
     type: variable-themed-color
     format: hex
     opacity: false
-    default-light: '#f5f4ed'
-    default-dark: '#141413'
+    default-light: '#F6F4EC'
+    default-dark: '#1B1A18'
   -
     id: info-heading
     title: About · 关于
@@ -108,7 +107,7 @@ settings:
   -
     id: info-kami-credits
     title: About this theme
-    description: "Kami Reader 是 tw93/kami 设计系统在 Obsidian 上的非官方 Workspace 适配。视觉 token 溯源至上游 Kami（MIT）。深色模式的 --bold-weight: 600 是为屏幕可读性保留的有意例外。主题已于 2026-06-20 上线 Obsidian Theme Gallery。"
+    description: "Kami Reader 是 tw93/kami 设计系统在 Obsidian 上的非官方 Workspace 适配。视觉 token 溯源至上游 Kami（MIT）。主题已于 2026-06-20 上线 Obsidian Theme Gallery。"
     type: info-text
 */
 
@@ -123,13 +122,10 @@ settings:
 body.theme-light,
 body.theme-dark {
     /* --- Typography --- */
-    /* Body copy keeps Charter's English texture while using screen-optimized
-       CJK sans fallbacks. Headings preserve Kami's handwritten-serif voice.
-       --font-heading-theme is the only Reader/Companion typography contract
-       added in 0.3.0 and remains available to advanced CSS overrides. */
-    --font-text-theme: "Charter", "Georgia",
-                       "Source Han Sans SC", "Noto Sans CJK SC",
-                       "PingFang SC", "Microsoft YaHei", sans-serif;
+    --font-text-theme: "Inter", -apple-system, BlinkMacSystemFont,
+                       "SF Pro Text", "Source Han Sans SC", "Noto Sans CJK SC",
+                       "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+                       sans-serif;
     --font-heading-theme: "Charter", "Georgia",
                           "TsangerJinKai02",
                           "LXGW WenKai Screen", "LXGW WenKai",
@@ -153,31 +149,74 @@ body.theme-dark {
     --font-light: 300;
     --font-normal: 400;
     --font-medium: 500;
-    --font-semibold: 500;
+    --font-semibold: 600;
     --font-bold: 700;
 
-    --bold-weight: 500;  /* restrained emphasis; avoid heavy patches in long-form reading */
+    --bold-weight: 600;
     --bold-color: inherit;
     --italic-color: inherit;
 
     --line-width: 52ch;
     --line-width-wide: 72ch;
     --max-width: 90%;
-    --file-line-width: 700px;
+    --file-line-width: 680px;
+    --file-margins: clamp(24px, 4.5%, 48px) clamp(20px, 5%, 56px);
 
-    /* kami spec: tight 1.1-1.3 (headings) / dense 1.4-1.45 / reading 1.5-1.55 */
-    --line-height-normal: 1.55;
+    --line-height-normal: 1.7;
     --line-height-tight: 1.25;
-    --line-height-readonly: 1.5;
+    --line-height-readonly: 1.55;
+
+    --inline-title-font: var(--font-heading-theme);
+    --inline-title-size: 1.95em;
+    --inline-title-weight: 600;
+    --inline-title-line-height: 1.2;
+    --inline-title-margin-bottom: 0.65em;
+    --h1-font: var(--font-heading-theme);
+    --h2-font: var(--font-heading-theme);
+    --h3-font: var(--font-heading-theme);
+    --h4-font: var(--font-heading-theme);
+    --h5-font: var(--font-heading-theme);
+    --h6-font: var(--font-heading-theme);
+    --h1-size: 1.85em;
+    --h2-size: 1.42em;
+    --h3-size: 1.18em;
+    --h4-size: 1.05em;
+    --h5-size: 0.96em;
+    --h6-size: 0.92em;
+    --h5-color: var(--text-muted);
+    --h6-color: var(--text-muted);
+    --h1-weight: 600;
+    --h2-weight: 600;
+    --h3-weight: 600;
+    --h4-weight: 600;
+    --h5-weight: 600;
+    --h6-weight: 500;
+    --h1-line-height: 1.24;
+    --h2-line-height: 1.3;
+    --h3-line-height: 1.35;
+    --h4-line-height: 1.4;
+    --h5-line-height: 1.4;
+    --h6-line-height: 1.4;
 
     --heading-spacing: 2em;
-    --p-spacing: 1.1em;
+    --p-spacing: 1.15em;
 
     --list-indent: 1.55em;
     --list-indent-nested: 1.35em;
     --list-spacing: 0.25em;
     --list-bullet-size: 0.3em;
-    --list-marker-color: var(--text-accent);
+    --list-marker-color: var(--text-faint);
+
+    --tag-border-width: 0px;
+    --tag-border-color: transparent;
+
+    --checkbox-color: var(--interactive-accent);
+    --checkbox-color-hover: var(--interactive-accent-hover);
+    --checkbox-marker-color: var(--text-on-accent);
+    --checkbox-border-color: var(--background-modifier-border-focus);
+    --checkbox-border-color-hover: var(--interactive-accent);
+    --checkbox-radius: 4px;
+    --checklist-done-color: var(--text-muted);
 
     --link-decoration: none;
     --link-decoration-hover: underline;
@@ -236,74 +275,81 @@ body.theme-dark {
 /* Use body.theme-light instead of :root for palette values. */
 body.theme-light {
     /* --- Surfaces (warm parchment family) --- */
-    --background-primary:          #f5f4ed;  /* parchment — main note bg */
-    --background-primary-alt:      #f0eee4;  /* slightly darker for alt rows */
-    --background-secondary:        #faf9f5;  /* ivory — sidebars */
-    --background-secondary-alt:    #f3f1e7;
-    --background-modifier-border:  #e8e6dc;  /* warm sand */
-    --background-modifier-border-hover: #d9d6c8;
-    --background-modifier-border-focus: #c8c4b3;
-    --background-modifier-form-field: #faf9f5;
-    --background-modifier-cover:   rgba(245, 244, 237, 0.85);
-    --background-modifier-hover:   rgba(48, 48, 46, 0.05);
-    --background-modifier-active-hover: rgba(27, 54, 93, 0.08);
+    --background-primary: #F6F4EC;
+    --background-primary-alt: #EFECE3;
+    --background-secondary: #ECE9DF;
+    --background-secondary-alt: #E5E1D5;
+    --kami-surface-elevated: #FAF9F4;
+    --background-modifier-border: #E0DCD0;
+    --background-modifier-border-hover: #CFC9B8;
+    --background-modifier-border-focus: #B8B19E;
+    --background-modifier-form-field: #FAF9F4;
+    --background-modifier-cover: rgba(246, 244, 236, 0.84);
+    --background-modifier-hover: rgba(40, 39, 36, 0.055);
+    --background-modifier-active-hover: rgba(27, 54, 93, 0.085);
     --background-modifier-success: rgba(82, 110, 54, 0.12);
     --background-modifier-error:   rgba(140, 45, 45, 0.12);
 
     /* --- Text (warm dark surfaces) --- */
-    --text-normal:                 #141413;  /* near-black with warm olive undertone */
-    --text-muted:                  #504e49;  /* olive */
-    --text-faint:                  #6b6a64;  /* stone */
-    --text-on-accent:              #faf9f5;
+    --text-normal: #282724;
+    --text-muted: #5C5952;
+    --text-faint: #736F65;
+    --text-on-accent: #FAF9F4;
     --text-error:                  #8c2d2d;
     --text-success:                #526e36;
-    --text-accent:                 #1B365D;  /* ink blue */
-    --text-accent-hover:           #2a4a7a;
+    --text-accent: #1B365D;
+    --text-accent-hover: #2A4E82;
     --text-highlight-bg:           #f3e3a8;  /* warm yellow highlight */
     --text-highlight-bg-active:    #ead08a;
     --text-selection:              rgba(27, 54, 93, 0.18);
-    --text-olive:                  #504e49;  /* quote/caption text — warmer than --text-muted */
+    --text-olive: #525048;
 
     /* --- Interactive (ink-blue family, ≤5% surface coverage) --- */
-    --interactive-normal:          #faf9f5;
-    --interactive-hover:           #f0eee4;
+    --interactive-normal: #FAF9F4;
+    --interactive-hover: #EFECE3;
     --interactive-accent:          var(--text-accent);
-    --interactive-accent-hover:    #2a4a7a;
+    --interactive-accent-hover: var(--text-accent-hover);
     --interactive-success:         #526e36;
+    --tag-color: var(--text-accent);
+    --tag-color-hover: var(--text-accent-hover);
+    --tag-background: #E3EBF3;
+    --tag-background-hover: #D5E2EE;
 
     /* --- Workspace shell --- */
-    --titlebar-background:         var(--background-primary-alt);
-    --titlebar-background-focused: var(--background-primary-alt);
+    --titlebar-background: var(--background-secondary);
+    --titlebar-background-focused: var(--background-secondary);
     --titlebar-border-color:       var(--divider-color);
-    --tab-container-background:    var(--background-primary-alt);
+    --tab-container-background: var(--background-secondary);
     --tab-background-active:       var(--background-primary);
-    --tab-text-color:              #6b6a64;
+    --tab-text-color: var(--text-faint);
     --tab-text-color-active:       var(--text-normal);
-    --tab-text-color-focused:      #6b6a64;
+    --tab-text-color-focused: var(--text-faint);
     --tab-text-color-focused-active: var(--text-normal);
     --tab-text-color-focused-active-current: var(--text-normal);
     --tab-divider-color:           var(--divider-color);
     --tab-outline-color:           var(--background-modifier-border);
-    --ribbon-background:           var(--background-primary-alt);
-    --ribbon-background-collapsed: var(--background-primary-alt);
-    --divider-color:               #eeece4;
+    --ribbon-background: var(--background-secondary);
+    --ribbon-background-collapsed: var(--background-secondary);
+    --divider-color: #E3DFD3;
+    --indentation-guide-color: #E3DFD3;
+    --indentation-guide-color-active: #BDB6A4;
     --divider-color-hover:         var(--background-modifier-border-hover);
-    --nav-item-color:              #6b6a64;
+    --nav-item-color: var(--text-muted);
     --nav-item-color-hover:        var(--text-normal);
     --nav-item-color-active:       var(--text-normal);
     --nav-item-color-selected:     var(--text-normal);
     --nav-item-background-hover:   var(--background-modifier-hover);
-    --nav-item-background-active:  transparent;
-    --nav-item-background-selected: transparent;
-    --status-bar-background:       var(--background-primary-alt);
+    --nav-item-background-active: var(--background-modifier-active-hover);
+    --nav-item-background-selected: var(--background-modifier-active-hover);
+    --status-bar-background: var(--background-secondary);
     --status-bar-border-color:     var(--divider-color);
-    --status-bar-text-color:       #6b6a64;
-    --modal-background:            var(--background-secondary);
+    --status-bar-text-color: var(--text-faint);
+    --modal-background: var(--kami-surface-elevated);
     --modal-border-color:          var(--background-modifier-border);
 
     /* --- Syntax (for code blocks, warm-leaning) --- */
-    --syntax-bg:                   #faf9f5;  /* kami Code Block: ivory surface */
-    --syntax-text:                 #141413;
+    --syntax-bg: #FAF9F4;
+    --syntax-text: #282724;
     --syntax-comment:              #8a8472;
     --syntax-keyword:              #1B365D;  /* ink blue */
     --syntax-string:               #504e49;  /* olive neutral */
@@ -315,10 +361,10 @@ body.theme-light {
     --syntax-property:             #504e49;
     --syntax-punctuation:          #6b6a64;
 
-    --code-background:             var(--syntax-bg);
+    --code-background: var(--kami-surface-elevated);
     --code-normal:                 var(--syntax-text);
-    --inline-code-background:      #f8f7f1;
-    --inline-code-normal:          #504e49;
+    --inline-code-background: #EBE8DD;
+    --inline-code-normal: #3D3B36;
     --code-comment:                var(--syntax-comment);
     --code-function:               var(--syntax-function);
     --code-important:              var(--syntax-keyword);
@@ -337,7 +383,7 @@ body.theme-light {
 
     /* --- Depth (kami spec: ring shadow + whisper shadow, no hard drop shadow) --- */
     --ring-warm: 0 0 0 1px var(--background-modifier-border-hover);
-    --whisper-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+    --whisper-shadow: 0 10px 28px rgba(24, 22, 18, 0.08), 0 1px 3px rgba(24, 22, 18, 0.04);
     /* Aliases — small surfaces get ring (button/card hover), large get whisper (modal) */
     --shadow-s: var(--ring-warm);
     --shadow-m: var(--ring-warm);
@@ -463,14 +509,19 @@ body:not(.is-mobile) .workspace-ribbon .clickable-icon.is-active {
 .workspace-split.mod-right-split .workspace-leaf,
 .workspace-split.mod-left-split .workspace-leaf-content,
 .workspace-split.mod-right-split .workspace-leaf-content {
-    background-color: var(--background-primary-alt);
+    background-color: var(--background-secondary);
+}
+
+.workspace-sidedock-vault-profile {
+    background-color: var(--background-secondary);
+    border-top: var(--divider-width) solid var(--divider-color);
 }
 
 /* Root tabs use the canvas plus one stable current-tab edge, not browser chrome. */
 .workspace-split.mod-root .workspace-tab-header.is-active {
-    color: var(--tab-text-color-focused-active-current);
     background-color: var(--tab-background-active);
-    box-shadow: inset 0 -2px 0 var(--interactive-accent);
+    color: var(--tab-text-color-focused-active-current);
+    box-shadow: inset 0 -2px 0 var(--text-accent);
 }
 .workspace-split.mod-root .workspace-tab-header.is-active::before,
 .workspace-split.mod-root .workspace-tab-header.is-active::after {
@@ -495,14 +546,27 @@ body:not(.is-mobile) .workspace-ribbon .clickable-icon.is-active {
     color: var(--tab-text-color-focused-active-current);
 }
 
+.workspace-tab-header:not(.is-active) .workspace-tab-header-inner-close-button {
+    opacity: 0;
+    transition: opacity 120ms ease;
+}
+.workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner-close-button,
+.workspace-tab-header:not(.is-active):focus-within .workspace-tab-header-inner-close-button {
+    opacity: 1;
+}
+
 /* Semantic nav variables carry normal and hover states; these edges mark targets. */
 .workspace-split.mod-left-split .tree-item-self.is-active,
+.workspace-split.mod-right-split .tree-item-self.is-active,
 .workspace-split.mod-left-split .nav-file-title.is-active,
-.workspace-split.mod-left-split .nav-folder-title.is-active {
+.workspace-split.mod-right-split .nav-file-title.is-active,
+.workspace-split.mod-left-split .nav-folder-title.is-active,
+.workspace-split.mod-right-split .nav-folder-title.is-active {
     color: var(--nav-item-color-active);
-    background-color: transparent;
+    background-color: var(--nav-item-background-active);
     font-weight: var(--nav-item-weight-active);
-    box-shadow: inset 2px 0 0 var(--interactive-accent);
+    box-shadow: inset 2px 0 0 var(--text-accent);
+    border-radius: 0 var(--radius-m) var(--radius-m) 0;
 }
 
 .workspace-split.mod-left-split .tree-item-self.is-being-dragged-over,
@@ -516,6 +580,7 @@ body:not(.is-mobile) .workspace-ribbon .clickable-icon.is-active {
 /* View header (note title bar) */
 .view-header {
     background-color: var(--background-primary);
+    border-bottom: var(--divider-width) solid var(--divider-color);
 }
 .view-header-title-container .view-header-title {
     color: var(--text-normal);
@@ -536,11 +601,15 @@ body:not(.is-mobile) .workspace-ribbon .clickable-icon.is-active {
 
 .markdown-source-view .inline-title,
 .markdown-preview-view .inline-title {
-    font-family: var(--font-heading-theme);
+    font-family: var(--inline-title-font);
+    font-size: var(--inline-title-size);
+    font-weight: var(--inline-title-weight);
+    line-height: var(--inline-title-line-height);
+    margin-bottom: var(--inline-title-margin-bottom);
 }
 
 .markdown-preview-view {
-    padding: clamp(24px, 6%, 88px) clamp(16px, 4%, 48px) 80px;
+    padding: clamp(24px, 4.5%, 48px) clamp(20px, 5%, 56px) 80px;
     font-variant-numeric: lining-nums tabular-nums;
 }
 
@@ -578,12 +647,9 @@ body:not(.is-mobile) .workspace-ribbon .clickable-icon.is-active {
     display: block;
 }
 
-/* Headings — serif-led, restrained weights (no synthetic bold).
-   Font family / size / weight are shared; vertical margins and the
-   section rail are scoped to Reading View only. Applying margin or
-   border-bottom to .cm-header-* in Live Preview breaks layout:
-   CodeMirror 6 ignores vertical margins between lines, and a wrapped
-   H1 would draw a border under every wrapped line. */
+/* Headings share one native variable contract across rendered Markdown,
+   source mode, Reading View, and Live Preview. Vertical margins and the
+   H1 rail stay scoped to Reading View to avoid changing CodeMirror layout. */
 h1, h2, h3, h4, h5, h6,
 .HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3,
 .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6,
@@ -591,24 +657,61 @@ h1, h2, h3, h4, h5, h6,
 .cm-header-4, .cm-header-5, .cm-header-6 {
     font-family: var(--font-heading-theme);
     color: var(--text-normal);
-    font-weight: var(--font-medium);
     line-height: var(--line-height-tight);
     letter-spacing: 0;
 }
 
-h1, .HyperMD-header-1, .cm-header-1 { font-size: 1.9em; font-weight: var(--font-semibold); }
-h2, .HyperMD-header-2, .cm-header-2 { font-size: 1.44em; }
-h3, .HyperMD-header-3, .cm-header-3 { font-size: 1.22em; }
-h4, .HyperMD-header-4, .cm-header-4 { font-size: 1.1em; }
-h5, .HyperMD-header-5, .cm-header-5 { font-size: 1em; color: var(--text-muted); }
-h6, .HyperMD-header-6, .cm-header-6 { font-size: 1em; color: var(--text-muted); font-weight: var(--font-normal); }
+.markdown-preview-view h1,
+.cm-s-obsidian .cm-header-1 {
+    font-family: var(--h1-font);
+    font-size: var(--h1-size);
+    font-weight: var(--h1-weight);
+    line-height: var(--h1-line-height);
+}
+.markdown-preview-view h2,
+.cm-s-obsidian .cm-header-2 {
+    font-family: var(--h2-font);
+    font-size: var(--h2-size);
+    font-weight: var(--h2-weight);
+    line-height: var(--h2-line-height);
+}
+.markdown-preview-view h3,
+.cm-s-obsidian .cm-header-3 {
+    font-family: var(--h3-font);
+    font-size: var(--h3-size);
+    font-weight: var(--h3-weight);
+    line-height: var(--h3-line-height);
+}
+.markdown-preview-view h4,
+.cm-s-obsidian .cm-header-4 {
+    font-family: var(--h4-font);
+    font-size: var(--h4-size);
+    font-weight: var(--h4-weight);
+    line-height: var(--h4-line-height);
+}
+.markdown-preview-view h5,
+.cm-s-obsidian .cm-header-5 {
+    font-family: var(--h5-font);
+    font-size: var(--h5-size);
+    font-weight: var(--h5-weight);
+    line-height: var(--h5-line-height);
+    color: var(--h5-color);
+}
+.markdown-preview-view h6,
+.cm-s-obsidian .cm-header-6 {
+    font-family: var(--h6-font);
+    font-size: var(--h6-size);
+    font-weight: var(--h6-weight);
+    line-height: var(--h6-line-height);
+    color: var(--h6-color);
+}
 
 @supports (container-type: inline-size) {
     .workspace-leaf-content[data-type="markdown"] {
         container-type: inline-size;
     }
     .workspace-leaf-content[data-type="markdown"] :is(h1, .inline-title) {
-        font-size: clamp(1.5em, 5cqi, 1.9em);
+        font-size: clamp(1.5em, 5cqi, 1.85em);
         overflow-wrap: anywhere;
     }
 }
@@ -622,8 +725,8 @@ h6, .HyperMD-header-6, .cm-header-6 { font-size: 1em; color: var(--text-muted); 
     margin-top: 0;
 }
 .markdown-preview-view h1 {
-    border-left: 2.5pt solid var(--text-accent);
-    border-radius: 2pt;
+    border-left: 3px solid var(--text-accent);
+    border-radius: 1px;
     padding-left: 0.55em;
 }
 .markdown-preview-view h2 {
@@ -703,18 +806,32 @@ a.internal-link.is-unresolved,
     filter: var(--link-unresolved-filter);
 }
 
-/* Tag — solid #E4ECF5 (ink-blue tint on parchment), never rgba.
-   WeasyPrint's double-rect bug aside, solid hex keeps the tag visually
-   stable across light/dark and PDF export. */
 a.tag,
 .cm-hashtag {
-    color: var(--text-accent);
-    background-color: #E4ECF5;
-    padding: 0.05em 0.4em;
+    color: var(--tag-color);
+    background-color: var(--tag-background);
+    padding: 0.08em 0.45em;
+    font-size: 0.88em;
     border-radius: var(--radius-s);
-    font-size: 1em;
     font-family: var(--font-interface-theme);
     text-decoration: none;
+}
+
+.cm-hashtag.cm-hashtag-begin {
+    padding-right: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+.cm-hashtag.cm-hashtag-end {
+    padding-left: 0;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+a.tag:hover,
+.cm-hashtag:hover {
+    color: var(--tag-color-hover);
+    background-color: var(--tag-background-hover);
 }
 
 /* External link — subtle indicator */
@@ -731,7 +848,7 @@ a.external-link {
    Background was wrong: kami quote is about typographic restraint, not surface fill. */
 blockquote,
 .HyperMD-quote {
-    border-left: 2pt solid var(--interactive-accent);
+    border-left: 2.5px solid var(--text-accent);
     background-color: transparent;
     padding: 0.35em 0 0.35em 1.1em;
     margin: 1.15em 0 1.25em;
@@ -739,7 +856,7 @@ blockquote,
     font-style: normal;
 }
 .HyperMD-quote {
-    border-left: 2pt solid var(--interactive-accent);
+    border-left: 2.5px solid var(--text-accent);
     padding-left: 1em;
 }
 
@@ -764,7 +881,7 @@ pre,
 .markdown-preview-view pre {
     background-color: var(--code-background);
     border: 0.5pt solid var(--background-modifier-border);
-    border-radius: 6pt;  /* kami spec: code block 6pt 圆角 */
+    border-radius: 6px;
     padding: 0.9em 1.15em;
     margin: 1.15em 0 1.4em;
     overflow-x: auto;
@@ -812,39 +929,10 @@ ol li::marker {
     font-weight: var(--font-medium);
 }
 
-/* Task list checkbox — ink-blue accent */
-.task-list-item-checkbox,
 input[type="checkbox"] {
-    appearance: none;
-    -webkit-appearance: none;
-    width: var(--checkbox-size);
-    height: var(--checkbox-size);
-    border: 1px solid var(--background-modifier-border-focus);
-    border-radius: var(--radius-s);
-    background-color: var(--background-secondary);
     cursor: pointer;
-    transition: background-color 120ms ease, border-color 120ms ease;
-    position: relative;
     vertical-align: -2px;
     margin-right: 0.5em;
-}
-input[type="checkbox"]:hover {
-    border-color: var(--interactive-accent);
-}
-input[type="checkbox"]:checked {
-    background-color: var(--interactive-accent);
-    border-color: var(--interactive-accent);
-}
-input[type="checkbox"]:checked::after {
-    content: "";
-    position: absolute;
-    left: 5px;
-    top: 1px;
-    width: 4px;
-    height: 9px;
-    border: solid var(--text-on-accent);
-    border-width: 0 2px 2px 0;
-    transform: rotate(45deg);
 }
 
 /* Completed tasks — keep Reading View completion from striking through
@@ -863,7 +951,7 @@ input[type="checkbox"]:checked::after {
 }
 
 /* Tables — restrained document rows, no default Markdown grid */
-.markdown-preview-view table {
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-table-widget) table {
     font-family: var(--font-text, var(--font-text-theme));
     border-collapse: collapse;
     width: 100%;
@@ -873,31 +961,287 @@ input[type="checkbox"]:checked::after {
     border: 0;
     background-color: transparent;
 }
-.markdown-preview-view thead,
-.markdown-preview-view tbody,
-.markdown-preview-view tr {
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-table-widget) thead,
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-table-widget) tbody,
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-table-widget) tr {
     border: 0;
     background-color: transparent;
 }
-.markdown-preview-view th {
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-table-widget) th {
     font-family: var(--font-text, var(--font-text-theme));
     font-weight: var(--font-medium);
     text-align: left;
     padding: 0.6em 0.8em;
     border: 0;
-    border-bottom: 1pt solid var(--background-modifier-border);
+    border-bottom: 1pt solid var(--background-modifier-border-hover);
     color: var(--text-normal);
     background-color: transparent;
 }
-.markdown-preview-view td {
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-table-widget) td {
     padding: 0.52em 0.8em;
     border: 0;
-    border-bottom: 0.3pt solid var(--background-modifier-border);
+    border-bottom: 0.5px solid var(--background-modifier-border);
     color: var(--text-normal);
     vertical-align: top;
 }
-.markdown-preview-view tbody tr:hover {
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-table-widget) tbody tr:hover {
+    background-color: var(--background-modifier-hover);
+}
+.cm-table-widget .table-cell-wrapper:focus-within {
+    background-color: var(--background-modifier-active-hover);
+    border-radius: var(--radius-s);
+}
+
+/* Images, figures, and Mermaid stay warm without boxing the document. */
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6) img:not(.emoji):not(.cm-widgetBuffer) {
+    border-radius: var(--radius-m);
+    border: 1px solid var(--background-modifier-border);
+}
+body.theme-dark :is(.markdown-preview-view, .markdown-source-view.mod-cm6) img:not(.emoji):not(.cm-widgetBuffer) {
+    filter: brightness(0.88) contrast(1.04);
+    transition: filter 160ms ease;
+}
+body.theme-dark :is(.markdown-preview-view, .markdown-source-view.mod-cm6) img:not(.emoji):not(.cm-widgetBuffer):hover {
+    filter: brightness(1) contrast(1);
+}
+figcaption {
+    font-family: var(--font-interface-theme);
+    font-size: var(--font-smaller);
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 0.5em;
+}
+.mermaid .node rect,
+.mermaid .node polygon,
+.mermaid .node circle,
+.mermaid .node ellipse,
+.mermaid .cluster rect {
+    fill: var(--kami-surface-elevated);
+    stroke: var(--background-modifier-border-hover);
+}
+.mermaid .edgePath .path,
+.mermaid .flowchart-link {
+    stroke: var(--text-faint);
+}
+.mermaid .marker,
+.mermaid .arrowheadPath {
+    fill: var(--text-faint);
+    stroke: var(--text-faint);
+}
+.mermaid .label,
+.mermaid .nodeLabel,
+.mermaid .edgeLabel,
+.mermaid text {
+    color: var(--text-normal);
+    fill: var(--text-normal);
+    font-family: var(--font-interface-theme);
+}
+.mermaid .edgeLabel rect,
+.mermaid .labelBkg {
+    fill: var(--background-primary);
+    background-color: var(--background-primary);
+}
+
+/* Footnotes read as a quiet appendix rather than a second article. */
+.markdown-preview-view .footnotes {
+    margin-top: 2.5em;
+    padding-top: 1em;
+    border-top: 1px solid var(--divider-color);
+    font-size: var(--font-smaller);
+    color: var(--text-muted);
+}
+.markdown-preview-view .footnotes hr {
+    display: none;
+}
+.markdown-preview-view .footnote-ref a,
+.markdown-preview-view .footnote-backref {
+    color: var(--text-accent);
+    text-decoration: none;
+}
+
+kbd {
+    font-family: var(--font-interface-theme);
+    font-size: 0.82em;
+    padding: 0.12em 0.45em;
+    border-radius: var(--radius-s);
+    background-color: var(--kami-surface-elevated);
+    border: 1px solid var(--background-modifier-border-hover);
+    box-shadow: inset 0 -1px 0 var(--background-modifier-border);
+    color: var(--text-normal);
+}
+
+/* =========================================================================
+   4a. Per-note cssclasses
+   ========================================================================= */
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).kami-wide {
+    --file-line-width: 1040px;
+}
+
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).kami-serif {
+    --font-text: var(--font-heading-theme);
+    --font-text-theme: var(--font-heading-theme);
+    --line-height-normal: 1.78;
+    font-family: var(--font-heading-theme);
+    line-height: 1.78;
+}
+
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).kami-paper {
+    --background-primary: #ffffff;
+    --background-primary-alt: #ffffff;
+    --kami-surface-elevated: #F6F4EC;
+    --background-modifier-border: #E0DCD0;
+    --background-modifier-border-hover: #CFC9B8;
+    --background-modifier-hover: rgba(40, 39, 36, 0.055);
+    --background-modifier-active-hover: rgba(27, 54, 93, 0.085);
+    --text-normal: #282724;
+    --text-muted: #5C5952;
+    --text-faint: #736F65;
+    --text-olive: #525048;
+    --text-accent: #1B365D;
+    --text-accent-hover: #2A4E82;
+    --tag-color: #1B365D;
+    --tag-color-hover: #2A4E82;
+    --tag-background: #E3EBF3;
+    --tag-background-hover: #D5E2EE;
+    --tag-border-color: transparent;
+    --link-color: #1B365D;
+    --link-color-hover: #2A4E82;
+    --blockquote-color: #525048;
+    --inline-title-color: #282724;
+    --h1-color: #282724;
+    --h2-color: #282724;
+    --h3-color: #282724;
+    --h4-color: #282724;
+    --h5-color: #5C5952;
+    --h6-color: #5C5952;
+    --table-header-color: #282724;
+    --table-text-color: #282724;
+    --metadata-label-text-color: #5C5952;
+    --metadata-input-text-color: #282724;
+    --pill-color: #282724;
+    --pill-color-hover: #1B365D;
+    --pill-background: #EFECE3;
+    --pill-background-hover: #E3DFD3;
+    --pill-border-color: #E0DCD0;
+    --callout-blend-mode: normal;
+    --divider-color: #E3DFD3;
+    --code-background: #F6F4EC;
+    --code-normal: #282724;
+    --inline-code-background: #EBE8DD;
+    --inline-code-normal: #3D3B36;
+    color-scheme: light;
+    background-color: #ffffff;
+    color: #282724;
+}
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).kami-paper .markdown-embed,
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).kami-paper pre,
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).kami-paper code,
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).kami-paper .callout {
+    background-color: #F6F4EC;
+    color: #282724;
+    mix-blend-mode: normal;
+}
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).kami-paper .multi-select-pill {
+    background-color: #EFECE3;
+    color: #282724;
+}
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).kami-paper .metadata-container :is(input, .metadata-property-value, .metadata-property-key-input) {
+    color: #282724;
+}
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).kami-paper tbody tr {
+    background-color: #ffffff;
+}
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).kami-paper tbody tr:nth-child(even) {
+    background-color: #F6F4EC;
+}
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).kami-paper tbody tr:hover {
+    background-color: #F6F4EC;
+}
+body.theme-dark :is(.markdown-preview-view, .markdown-source-view.mod-cm6).kami-paper img:not(.emoji):not(.cm-widgetBuffer),
+body.theme-dark :is(.markdown-preview-view, .markdown-source-view.mod-cm6).kami-paper img:not(.emoji):not(.cm-widgetBuffer):hover {
+    filter: none;
+}
+
+.markdown-preview-view.kami-cards {
+    --file-line-width: 1040px;
+}
+.markdown-preview-view.kami-cards :is(.markdown-preview-sizer, .markdown-preview-section) > .el-table table thead,
+.markdown-preview-view.kami-cards table.dataview thead {
+    display: none;
+}
+.markdown-preview-view.kami-cards :is(.markdown-preview-sizer, .markdown-preview-section) > .el-table table tbody,
+.markdown-preview-view.kami-cards table.dataview tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+}
+.markdown-preview-view.kami-cards :is(.markdown-preview-sizer, .markdown-preview-section) > .el-table table tbody tr,
+.markdown-preview-view.kami-cards table.dataview tbody tr {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    background-color: var(--kami-surface-elevated);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 6px;
+    transition: border-color 120ms ease;
+}
+.markdown-preview-view.kami-cards :is(.markdown-preview-sizer, .markdown-preview-section) > .el-table table tbody tr:hover,
+.markdown-preview-view.kami-cards table.dataview tbody tr:hover {
+    background-color: var(--kami-surface-elevated);
+    border-color: var(--background-modifier-border-hover);
+}
+.markdown-preview-view.kami-cards :is(.markdown-preview-sizer, .markdown-preview-section) > .el-table table tbody td,
+.markdown-preview-view.kami-cards table.dataview tbody td {
+    display: block;
+    padding: 0;
+    border: 0;
+    font-size: var(--font-smaller);
+    color: var(--text-muted);
+}
+.markdown-preview-view.kami-cards :is(.markdown-preview-sizer, .markdown-preview-section) > .el-table table tbody td:first-child,
+.markdown-preview-view.kami-cards table.dataview tbody td:first-child {
+    font-size: 1em;
+    font-weight: var(--font-semibold);
+    color: var(--text-normal);
+    margin-bottom: 4px;
+}
+
+/* Properties stay quiet in the document flow; editing affordances appear
+   only on hover and focus. */
+.metadata-container {
     background-color: transparent;
+    border-block: 1px solid var(--divider-color);
+    padding: 8px 0 6px;
+    margin-bottom: 1.5em;
+    border-radius: 0;
+}
+.metadata-properties-heading {
+    font-size: var(--font-smallest);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+}
+.metadata-container :is(input[type="text"], .metadata-property-key-input, .metadata-property-value input, .metadata-input-longtext, .multi-select-container) {
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
+}
+.metadata-container :is(input[type="text"], .metadata-property-key-input, .metadata-property-value input, .metadata-input-longtext, .multi-select-container):hover {
+    background-color: var(--background-modifier-hover);
+}
+.metadata-container :is(input[type="text"], .metadata-property-key-input, .metadata-property-value input, .metadata-input-longtext, .multi-select-container):focus,
+.metadata-container :is(input[type="text"], .metadata-property-key-input, .metadata-property-value input, .metadata-input-longtext, .multi-select-container):focus-within {
+    background-color: var(--background-modifier-form-field);
+    border-color: var(--background-modifier-border-hover);
+}
+.metadata-add-button {
+    color: var(--text-faint);
+    background-color: transparent;
+    box-shadow: none;
+}
+.metadata-add-button:hover {
+    color: var(--text-normal);
 }
 
 /* Frontmatter (YAML) — muted, monospaced */
@@ -920,10 +1264,10 @@ input[type="checkbox"]:checked::after {
 .markdown-embed,
 .file-embed {
     border: 1px solid var(--background-modifier-border);
-    border-radius: var(--radius-m);
+    border-radius: 6px;
     padding: 1em 1.2em;
     margin: 1.2em 0;
-    background-color: var(--background-secondary);
+    background-color: var(--kami-surface-elevated);
     box-shadow: none;
 }
 .markdown-embed-title,
@@ -940,10 +1284,10 @@ input[type="checkbox"]:checked::after {
    and encode severity in border-left thickness instead. Lucide icons retain
    their shape; only color is unified. */
 .callout {
-    background-color: var(--background-secondary);
+    background-color: var(--kami-surface-elevated);
     border: 1px solid var(--background-modifier-border);
-    border-left: 2pt solid var(--text-accent);
-    border-radius: var(--radius-m);
+    border-left: 3px solid var(--text-accent);
+    border-radius: 6px;
     padding: 0.75em 1em;
     margin: 1.2em 0;
     box-shadow: none;
@@ -976,20 +1320,20 @@ input[type="checkbox"]:checked::after {
 .callout[data-callout="question"],
 .callout[data-callout="help"],
 .callout[data-callout="faq"] {
-    border-left-width: 2.5pt;
+    border-left-width: 3px;
 }
-/* Severity escalation — warning / caution / bug: 3pt */
+/* Severity escalation — warning / caution / bug / attention: 3.5px */
 .callout[data-callout="warning"],
 .callout[data-callout="caution"],
 .callout[data-callout="bug"],
 .callout[data-callout="attention"] {
-    border-left-width: 3pt;
+    border-left-width: 3.5px;
 }
-/* Severity escalation — danger / error / failure: 3pt + faint warm-red wash */
+/* Severity escalation — danger / error / failure: 3.5px + faint warm-red wash */
 .callout[data-callout="danger"],
 .callout[data-callout="error"],
 .callout[data-callout="failure"] {
-    border-left-width: 3pt;
+    border-left-width: 3.5px;
     background-color: rgba(140, 45, 45, 0.06);  /* barely-there warm-red, still monochrome-feeling */
 }
 
@@ -1012,9 +1356,8 @@ input[type="checkbox"]:checked::after {
     color: var(--text-muted);
 }
 
-/* Selection — ink-blue translucent.
-   Triple-class compound selector (specificity 0,3,0) beats CodeMirror's
-   per-line cm-selectionBackground without resorting to !important. */
+/* Selection — ink-blue translucent with enough selector specificity for
+   CodeMirror's per-line selection backgrounds. */
 .cm-s-obsidian .cm-line .cm-selectionBackground,
 .cm-s-obsidian .cm-line .cm-selection,
 .cm-s-obsidian .cm-content .cm-selection,
@@ -1050,18 +1393,6 @@ input[type="checkbox"]:checked::after {
     font-weight: var(--font-semibold);
 }
 
-/* Headings in editor */
-.cm-s-obsidian .cm-header {
-    color: var(--text-normal);
-    font-weight: var(--font-medium);
-}
-.cm-s-obsidian .cm-header-1 { font-size: 1.8em; font-weight: var(--font-semibold); }
-.cm-s-obsidian .cm-header-2 { font-size: 1.5em; }
-.cm-s-obsidian .cm-header-3 { font-size: 1.25em; }
-.cm-s-obsidian .cm-header-4 { font-size: 1.1em; }
-.cm-s-obsidian .cm-header-5 { font-size: 1em; color: var(--text-muted); }
-.cm-s-obsidian .cm-header-6 { font-size: 1em; color: var(--text-muted); font-weight: var(--font-normal); }
-
 /* Code block language labels & content */
 .cm-s-obsidian .HyperMD-codeblock,
 .cm-s-obsidian .cm-hmd-frontmatter {
@@ -1084,7 +1415,7 @@ input[type="checkbox"]:checked::after {
    - Default (Secondary): warm-sand bg + charcoal text + ring shadow
    Ghost variant removed: no matching Obsidian modifier class exists;
    re-add when a community plugin surfaces a real `.mod-ghost` selector. */
-button {
+button:where(:not(.clickable-icon):not(.copy-code-button):not(.view-action):not(.workspace-tab-header-inner-close-button):not(.search-input-clear-button):not(.modal-close-button):not(.metadata-add-button)) {
     background-color: var(--background-modifier-border);  /* warm-sand #e8e6dc */
     color: var(--text-normal);  /* charcoal */
     border: 1px solid transparent;
@@ -1096,23 +1427,23 @@ button {
     transition: background-color 120ms ease, box-shadow 120ms ease;
     box-shadow: var(--ring-warm);  /* kami Button: ring shadow */
 }
-button:hover {
+button:where(:not(.clickable-icon):not(.copy-code-button):not(.view-action):not(.workspace-tab-header-inner-close-button):not(.search-input-clear-button):not(.modal-close-button):not(.metadata-add-button)):hover {
     background-color: var(--background-modifier-border-hover);
     box-shadow: 0 0 0 1px var(--background-modifier-border-focus);
 }
-button:active {
+button:where(:not(.clickable-icon):not(.copy-code-button):not(.view-action):not(.workspace-tab-header-inner-close-button):not(.search-input-clear-button):not(.modal-close-button):not(.metadata-add-button)):active {
     background-color: var(--background-modifier-border-focus);
 }
 
 /* Primary CTA — ink-blue fill + ivory text */
-button.mod-cta,
-button.mod-primary {
+button.mod-cta:where(:not(.clickable-icon):not(.copy-code-button):not(.view-action):not(.workspace-tab-header-inner-close-button):not(.search-input-clear-button):not(.modal-close-button):not(.metadata-add-button)),
+button.mod-primary:where(:not(.clickable-icon):not(.copy-code-button):not(.view-action):not(.workspace-tab-header-inner-close-button):not(.search-input-clear-button):not(.modal-close-button):not(.metadata-add-button)) {
     background-color: var(--interactive-accent);
     color: var(--text-on-accent);
     box-shadow: none;
 }
-button.mod-cta:hover,
-button.mod-primary:hover {
+button.mod-cta:where(:not(.clickable-icon):not(.copy-code-button):not(.view-action):not(.workspace-tab-header-inner-close-button):not(.search-input-clear-button):not(.modal-close-button):not(.metadata-add-button)):hover,
+button.mod-primary:where(:not(.clickable-icon):not(.copy-code-button):not(.view-action):not(.workspace-tab-header-inner-close-button):not(.search-input-clear-button):not(.modal-close-button):not(.metadata-add-button)):hover {
     background-color: var(--interactive-accent-hover);
     box-shadow: none;
 }
@@ -1157,6 +1488,24 @@ textarea:focus,
     border: var(--modal-border-width) solid var(--modal-border-color);
     border-radius: var(--modal-radius);
     box-shadow: var(--whisper-shadow);
+}
+
+.popover {
+    background-color: var(--kami-surface-elevated);
+    border: var(--modal-border-width) solid var(--modal-border-color);
+    border-radius: var(--radius-m);
+    box-shadow: var(--whisper-shadow);
+}
+.popover.hover-popover .markdown-preview-view {
+    padding: 16px 20px 20px;
+    font-size: 0.92em;
+    line-height: 1.6;
+}
+.popover.hover-popover .markdown-embed {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    background-color: transparent;
 }
 .modal .modal-title,
 .prompt .prompt-title {
@@ -1213,7 +1562,7 @@ textarea:focus,
 
 /* Settings panel — vertical tabs */
 .vertical-tab-header {
-    background-color: var(--modal-background);
+    background-color: var(--background-secondary);
     border-right: var(--divider-width) solid var(--divider-color);
 }
 .vertical-tab-nav-item {
@@ -1253,93 +1602,93 @@ textarea:focus,
 .toggle-thumb {
     width: var(--toggle-thumb-radius);
     height: var(--toggle-thumb-radius);
-    background-color: var(--background-secondary);
+    background-color: var(--kami-surface-elevated);
     border-radius: 50%;
     box-shadow: var(--shadow-s);
 }
 
 /* =========================================================================
-   7. Dark Variant — Deep Dark (#141413) + Ink Light (#2D5A8A)
+   7. Dark Variant — warm charcoal + mist blue
    ========================================================================= */
-/* Reviewed against Kami v1.11.0 on 2026-08-02:
-   - Background uses Deep Dark #141413 (near-black with olive undertone, not
-     pure black) instead of the warmer #26241F we had before.
-   - Accent uses Ink Light #2D5A8A on dark surfaces — the same blue lineage
-     as the light Ink Blue #1B365D, not a lifted periwinkle. Keeps the
-     restrained single-accent rule intact in dark mode.
-   - --bold-weight: 600 is an intentional screen-readability exception in
-     this unofficial Obsidian adaptation. */
+/* Dark mode keeps the warm charcoal family while lifting the accent enough to
+   remain readable on both the document and elevated planes. */
 body.theme-dark {
     /* --- Surfaces --- */
-    --background-primary:          #141413;  /* Deep Dark, olive undertone */
-    --background-primary-alt:      #1d1c1a;
-    --background-secondary:        #1a1917;
-    --background-secondary-alt:    #232220;
-    --background-modifier-border:  #353330;
-    --background-modifier-border-hover: #45413c;
-    --background-modifier-border-focus: #555049;
-    --background-modifier-form-field: #1d1c1a;
-    --background-modifier-cover:   rgba(20, 20, 19, 0.85);
-    --background-modifier-hover:   rgba(232, 227, 210, 0.05);
-    --background-modifier-active-hover: rgba(45, 90, 138, 0.16);
+    --background-primary: #1B1A18;
+    --background-primary-alt: #22211E;
+    --background-secondary: #141311;
+    --background-secondary-alt: #1F1E1B;
+    --kami-surface-elevated: #242320;
+    --background-modifier-border: #32302B;
+    --background-modifier-border-hover: #44413A;
+    --background-modifier-border-focus: #58544B;
+    --background-modifier-form-field: #22211E;
+    --background-modifier-cover: rgba(20, 19, 17, 0.84);
+    --background-modifier-hover: rgba(219, 214, 198, 0.06);
+    --background-modifier-active-hover: rgba(107, 156, 199, 0.16);
     --background-modifier-success: rgba(138, 166, 96, 0.16);
     --background-modifier-error:   rgba(200, 100, 100, 0.16);
 
     /* --- Text --- */
-    --text-normal:                 #e8e3d2;
-    --text-muted:                  #a8a294;
-    --text-faint:                  #6e6855;
-    --text-olive:                  #b4b09e;  /* lifted olive for dark bg readability */
-    --text-on-accent:              #f4f3ee;
+    --text-normal: #DBD6C6;
+    --text-muted: #A49E90;
+    --text-faint: #847E70;
+    --text-olive: #B3AD9E;
+    --text-on-accent: #141311;
     --text-error:                  #d68a8a;
     --text-success:                #a3b878;
-    --text-accent:                 #2D5A8A;  /* Ink Light — official dark variant of Ink Blue */
-    --text-accent-hover:           #3a6a9a;
+    --text-accent: #6B9CC7;
+    --text-accent-hover: #84B1D9;
     --text-highlight-bg:           #5a4a1f;
     --text-highlight-bg-active:    #6e5c2a;
-    --text-selection:              rgba(45, 90, 138, 0.32);
-    --bold-weight:                 600;  /* dark surfaces need stronger emphasis to preserve salience */
+    --text-selection: rgba(107, 156, 199, 0.28);
 
     /* --- Interactive --- */
-    --interactive-normal:          #1d1c1a;
-    --interactive-hover:           #2a2926;
+    --interactive-normal: #22211E;
+    --interactive-hover: #2A2926;
     --interactive-accent:          var(--text-accent);
-    --interactive-accent-hover:    #3a6a9a;
+    --interactive-accent-hover: var(--text-accent-hover);
     --interactive-success:         #a3b878;
+    --tag-color: #8AB7DF;
+    --tag-color-hover: #A7CBEB;
+    --tag-background: #212E3B;
+    --tag-background-hover: #293A4A;
 
     /* --- Workspace shell --- */
-    --titlebar-background:         var(--background-primary-alt);
-    --titlebar-background-focused: var(--background-primary-alt);
+    --titlebar-background: var(--background-secondary);
+    --titlebar-background-focused: var(--background-secondary);
     --titlebar-border-color:       var(--divider-color);
-    --tab-container-background:    var(--background-primary-alt);
+    --tab-container-background: var(--background-secondary);
     --tab-background-active:       var(--background-primary);
-    --tab-text-color:              #8a8578;
+    --tab-text-color: var(--text-faint);
     --tab-text-color-active:       var(--text-normal);
-    --tab-text-color-focused:      #8a8578;
+    --tab-text-color-focused: var(--text-faint);
     --tab-text-color-focused-active: var(--text-normal);
     --tab-text-color-focused-active-current: var(--text-normal);
     --tab-divider-color:           var(--divider-color);
     --tab-outline-color:           var(--background-modifier-border);
-    --ribbon-background:           var(--background-primary-alt);
-    --ribbon-background-collapsed: var(--background-primary-alt);
-    --divider-color:               #2b2a27;
+    --ribbon-background: var(--background-secondary);
+    --ribbon-background-collapsed: var(--background-secondary);
+    --divider-color: #2A2824;
+    --indentation-guide-color: #2B2925;
+    --indentation-guide-color-active: #575248;
     --divider-color-hover:         var(--background-modifier-border-hover);
-    --nav-item-color:              #8a8578;
+    --nav-item-color: var(--text-muted);
     --nav-item-color-hover:        var(--text-normal);
     --nav-item-color-active:       var(--text-normal);
     --nav-item-color-selected:     var(--text-normal);
     --nav-item-background-hover:   var(--background-modifier-hover);
-    --nav-item-background-active:  transparent;
-    --nav-item-background-selected: transparent;
-    --status-bar-background:       var(--background-primary-alt);
+    --nav-item-background-active: var(--background-modifier-active-hover);
+    --nav-item-background-selected: var(--background-modifier-active-hover);
+    --status-bar-background: var(--background-secondary);
     --status-bar-border-color:     var(--divider-color);
-    --status-bar-text-color:       #8a8578;
-    --modal-background:            var(--background-secondary);
+    --status-bar-text-color: var(--text-faint);
+    --modal-background: var(--kami-surface-elevated);
     --modal-border-color:          var(--background-modifier-border);
 
     /* --- Syntax --- */
-    --syntax-bg:                   #1a1917;
-    --syntax-text:                 #e8e3d2;
+    --syntax-bg: #21201D;
+    --syntax-text: #DBD6C6;
     --syntax-comment:              #7a7568;
     --syntax-keyword:              #6b9cc7;  /* Ink Light, used sparingly */
     --syntax-string:               #b4b09e;
@@ -1351,10 +1700,10 @@ body.theme-dark {
     --syntax-property:             #b4b09e;
     --syntax-punctuation:          #a8a294;
 
-    --code-background:             var(--syntax-bg);
+    --code-background: #21201D;
     --code-normal:                 var(--syntax-text);
-    --inline-code-background:      #1d1c1a;
-    --inline-code-normal:          #b4b09e;
+    --inline-code-background: #272522;
+    --inline-code-normal: #C9C3B3;
     --code-comment:                var(--syntax-comment);
     --code-function:               var(--syntax-function);
     --code-important:              var(--syntax-keyword);
@@ -1373,13 +1722,72 @@ body.theme-dark {
 
     /* --- Depth: ring/whisper still, but darker ring tone --- */
     --ring-warm: 0 0 0 1px var(--background-modifier-border-hover);
-    --whisper-shadow: 0 4px 24px rgba(0, 0, 0, 0.32);
+    --whisper-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.25);
     --shadow-s: var(--ring-warm);
     --shadow-m: var(--ring-warm);
     --shadow-l: var(--whisper-shadow);
 
     --background-modifier-box-shadow: rgba(0, 0, 0, 0.32);
     --background-modifier-box-shadow-hover: rgba(0, 0, 0, 0.48);
+}
+
+/* =========================================================================
+   8. Mobile & Tablet — reading and shell ergonomics
+   ========================================================================= */
+body.is-mobile {
+    --input-height: 38px;
+    --header-height: 44px;
+}
+body.is-mobile .mobile-navbar,
+body.is-mobile .mobile-toolbar,
+body.is-mobile .workspace-drawer,
+body.is-mobile .workspace-drawer-header,
+body.is-mobile .workspace-drawer-active-tab-header {
+    background-color: var(--background-secondary);
+    border-color: var(--divider-color);
+}
+body.is-mobile .workspace-drawer .workspace-leaf-content {
+    background-color: var(--background-secondary);
+}
+body.is-mobile .view-header {
+    background-color: var(--background-primary);
+    border-bottom: var(--divider-width) solid var(--divider-color);
+}
+body.is-mobile .clickable-icon {
+    min-width: 40px;
+    min-height: 40px;
+}
+body.is-mobile .callout {
+    padding: 0.7em 0.9em;
+}
+body.is-mobile .markdown-preview-view pre {
+    padding: 0.75em 0.9em;
+    font-size: 0.85em;
+}
+body.is-mobile .modal-container .modal {
+    background-color: var(--kami-surface-elevated);
+}
+
+body.is-phone {
+    --file-margins: 18px 20px;
+    --inline-title-size: 1.65em;
+    --h1-size: 1.55em;
+    --h2-size: 1.3em;
+    --h3-size: 1.12em;
+}
+body.is-phone .markdown-preview-view {
+    padding: 18px 20px 72px;
+}
+body.is-phone .markdown-preview-view.kami-cards :is(.markdown-preview-sizer, .markdown-preview-section) > .el-table table tbody,
+body.is-phone .markdown-preview-view.kami-cards table.dataview tbody {
+    grid-template-columns: 1fr;
+}
+
+body.is-tablet {
+    --file-margins: 28px 36px;
+}
+body.is-tablet .markdown-preview-view {
+    padding: 28px 36px 80px;
 }
 
 /* =========================================================================
@@ -1393,25 +1801,26 @@ body.theme-dark {
     body.theme-light,
     body.theme-dark {
         --background-primary: #ffffff;
-        --background-primary-alt: #f5f4ed;
-        --background-secondary: #f5f4ed;
-        --background-secondary-alt: #f0eee4;
-        --background-modifier-border: #e8e6dc;
-        --background-modifier-border-hover: #d9d6c8;
-        --background-modifier-form-field: #f5f4ed;
-        --text-normal: #141413;
-        --text-muted: #504e49;
-        --text-faint: #6b6a64;
-        --text-olive: #504e49;
-        --text-accent: #1b365d;
-        --text-accent-hover: #2a4a7a;
-        --interactive-accent: #1b365d;
-        --divider-color: #e8e6dc;
-        --code-background: #f5f4ed;
-        --code-normal: #141413;
-        --inline-code-background: #f5f4ed;
-        --inline-code-normal: #504e49;
-        color: #141413;
+        --background-primary-alt: #F6F4EC;
+        --background-secondary: #F6F4EC;
+        --background-secondary-alt: #EFECE3;
+        --kami-surface-elevated: #F6F4EC;
+        --background-modifier-border: #E0DCD0;
+        --background-modifier-border-hover: #CFC9B8;
+        --background-modifier-form-field: #F6F4EC;
+        --text-normal: #282724;
+        --text-muted: #5C5952;
+        --text-faint: #736F65;
+        --text-olive: #525048;
+        --text-accent: #1B365D;
+        --text-accent-hover: #2A4E82;
+        --interactive-accent: #1B365D;
+        --divider-color: #E3DFD3;
+        --code-background: #F6F4EC;
+        --code-normal: #282724;
+        --inline-code-background: #F6F4EC;
+        --inline-code-normal: #3D3B36;
+        color: #282724;
         background: #ffffff;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
@@ -1424,7 +1833,7 @@ body.theme-dark {
     .markdown-preview-view .markdown-preview-sizer,
     .markdown-source-view,
     .cm-s-obsidian {
-        color: #141413;
+        color: #282724;
         background-color: #ffffff;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
@@ -1441,14 +1850,21 @@ body.theme-dark {
     .cm-inline-code,
     .cm-s-obsidian .HyperMD-codeblock,
     .cm-s-obsidian .cm-hmd-frontmatter {
-        color: #141413;
-        background-color: #f5f4ed;
-        border-color: #e8e6dc;
+        color: #282724;
+        background-color: #F6F4EC;
+        border-color: #E0DCD0;
         box-shadow: none;
     }
 
     .markdown-preview-view tbody tr:nth-child(even) {
-        background-color: #f5f4ed;
+        background-color: #F6F4EC;
+    }
+
+    .metadata-container,
+    .metadata-container :is(input[type="text"], .metadata-property-key-input, .metadata-property-value input, .metadata-input-longtext, .multi-select-container) {
+        background-color: transparent;
+        border-color: transparent;
+        box-shadow: none;
     }
 
     .markdown-preview-view :is(th, td),
@@ -1456,19 +1872,16 @@ body.theme-dark {
     .HyperMD-quote,
     hr,
     .HyperMD-hr {
-        border-color: #e8e6dc;
+        border-color: #E0DCD0;
     }
 }
 
 /* =========================================================================
    10. Reduced motion — respect user OS preference
    ========================================================================= */
-/* Scoped to elements where kami itself defines transitions (120ms ease
-   etc.). Avoids universal `* { ... !important }` pattern flagged by
-   community lint. Specificity 0,0,1 covers kami's own transition rules
-   without polluting the cascade for plugins. */
+/* Scoped to elements where kami itself defines transitions. */
 @media (prefers-reduced-motion: reduce) {
-    button,
+    button:where(:not(.clickable-icon):not(.copy-code-button):not(.view-action):not(.workspace-tab-header-inner-close-button):not(.search-input-clear-button):not(.modal-close-button):not(.metadata-add-button)),
     input,
     textarea,
     .dropdown,
@@ -1481,6 +1894,8 @@ body.theme-dark {
     .suggestion-item,
     .vertical-tab-nav-item,
     .menu-item,
+    body.theme-dark :is(.markdown-preview-view, .markdown-source-view.mod-cm6) img,
+    .markdown-preview-view.kami-cards tbody tr,
     body:not(.is-mobile) .workspace-ribbon .clickable-icon,
     body:not(.is-mobile) .view-actions .clickable-icon,
     body:not(.is-mobile) .workspace-tab-header-tab-list .clickable-icon,
